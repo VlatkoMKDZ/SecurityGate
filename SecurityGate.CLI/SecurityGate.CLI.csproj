@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><PackAsTool>true</PackAsTool><ToolCommandName>securitygate</ToolCommandName></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SecurityGate.Core\SecurityGate.Core.csproj" />
+    <ProjectReference Include="..\SecurityGate.Configuration\SecurityGate.Configuration.csproj" />
+    <ProjectReference Include="..\SecurityGate.Modules\SecurityGate.Modules.csproj" />
+    <ProjectReference Include="..\SecurityGate.Reporting\SecurityGate.Reporting.csproj" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="9.0.0" />
+  </ItemGroup>
+</Project>

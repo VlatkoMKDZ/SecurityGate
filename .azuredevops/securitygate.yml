@@ -1,0 +1,27 @@
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  buildConfiguration: Release
+
+steps:
+- task: UseDotNet@2
+  displayName: Install .NET 9 SDK
+  inputs:
+    packageType: sdk
+    version: 9.x
+
+- script: dotnet restore SecurityGate.sln
+  displayName: Restore
+
+- script: dotnet build SecurityGate.sln --configuration $(buildConfiguration) --no-restore
+  displayName: Build
+
+- script: dotnet test SecurityGate.sln --configuration $(buildConfiguration) --no-build --collect:"XPlat Code Coverage"
+  displayName: Test
+
+- script: dotnet run --project SecurityGate.CLI -- scan --config samples/securitygate.yml
+  displayName: SecurityGate pipeline gate
