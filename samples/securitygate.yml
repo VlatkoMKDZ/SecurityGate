@@ -1,0 +1,36 @@
+target: https://staging.company.com
+swagger: https://staging.company.com/swagger/v1/swagger.json
+
+tokens:
+  admin: eyJ...
+  manager: eyJ...
+  user: eyJ...
+
+rules:
+  failOnCritical: true
+  failOnHigh: true
+  failOnMedium: false
+
+tests:
+  authentication: true
+  authorization: true
+  headers: true
+  disclosure: true
+
+exclusions:
+  - /api/public
+  - /health/ready
+
+headerSeverity:
+  Strict-Transport-Security: Medium
+  Content-Security-Policy: High
+  X-Frame-Options: Medium
+  X-Content-Type-Options: Medium
+  Referrer-Policy: Low
+
+roleAccess:
+  /api/admin:
+    - admin
+  /api/manager:
+    - admin
+    - manager
